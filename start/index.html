@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#101318" />
+    <meta name="description" content="Учи английские слова для ЕГЭ и повторяй их в любое время." />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="preload" href="/rpg/not-jam-serif-15.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/rpg/keep-motion.webp" as="image" />
+    <link rel="preload" href="/assets/menu-DQR2NcPC.mp3" as="fetch" crossorigin />
+    <title>sWord — Слова ЕГЭ</title>
+    <script defer src="/assets/index-BmxBt_7T.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/style-UVUQUUgm.css">
+  </head>
+  <body>
+    <main id="app" class="app" aria-label="Тренажёр английской лексики"></main>
+      <section class="screen boot-screen" id="boot-screen" aria-live="polite">
+        <div class="boot-opening">
+          <div class="boot-mark">
+            <h1 class="visually-hidden" translate="no">sWord</h1>
+            <div class="boot-emblem" aria-hidden="true">
+              <img class="boot-sword" src="/rpg/logo-sword.webp" width="608" height="610" alt="" draggable="false" />
+              <img class="boot-wordmark" src="/rpg/logo-wordmark.webp" width="608" height="610" alt="" draggable="false" />
+              <div class="boot-sparks" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            </div>
+          </div>
+          <button type="button" class="boot-continue" disabled>
+            <span>Свайпни вниз, чтобы продолжить</span>
+          </button>
+        </div>
+        <p class="boot-loading">Загружаем sWord…</p>
+        <h2 class="boot-failure">Игра не загрузилась</h2>
+        <p class="boot-failure">Если повторится, открой ссылку в другом браузере.</p>
+        <a class="button boot-retry boot-failure" id="boot-retry" href="/start/">Открыть игру заново</a>
+        <noscript>Включи JavaScript, чтобы открыть карточки.</noscript>
+      </section>
+    <div id="app-status" class="app-status" role="status" aria-atomic="true"></div>
+    <script src="/opening-boot.js"></script>
+  </body>
+</html>
