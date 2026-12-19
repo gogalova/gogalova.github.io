@@ -21,7 +21,12 @@
     if (state !== 'ready' && state !== 'striking') screen.setAttribute('data-state', 'failed');
   }
 
-  window.setTimeout(fail, 12000);
+  window.setTimeout(function () {
+    if (!screen.isConnected || screen.hasAttribute('data-state')) return;
+    var loading = screen.querySelector('.boot-loading');
+    if (loading) loading.textContent = 'Связь медленная. Загружаем игру…';
+  }, 12000);
+  window.setTimeout(fail, 180000);
   window.addEventListener('error', function (event) {
     var script = event.target;
     var source = script instanceof HTMLScriptElement ? script.src : event.filename;
