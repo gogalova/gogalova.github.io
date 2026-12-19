@@ -5,10 +5,9 @@
     };
   }
 
-  var motion = 'auto';
-  try { motion = localStorage.getItem('sword.motion') || 'auto'; } catch (error) { /* Use device settings. */ }
-  document.documentElement.toggleAttribute('data-reduced-motion',
-    motion === '0' || (motion !== '1' && matchMedia('(prefers-reduced-motion: reduce)').matches));
+  try {
+    document.documentElement.toggleAttribute('data-reduced-motion', localStorage.getItem('sword.motion') === '0');
+  } catch (error) { /* Motion is on by default. */ }
 
   var screen = document.getElementById('boot-screen');
   var retry = document.getElementById('boot-retry');
