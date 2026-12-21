@@ -5,9 +5,10 @@
     };
   }
 
-  try {
-    document.documentElement.toggleAttribute('data-reduced-motion', localStorage.getItem('sword.motion') === '0');
-  } catch (error) { /* Motion is on by default. */ }
+  var mode;
+  try { mode = localStorage.getItem('sword.motion'); } catch (error) { /* Follow device settings. */ }
+  document.documentElement.toggleAttribute('data-reduced-motion',
+    mode === '0' || (mode !== '1' && matchMedia('(prefers-reduced-motion: reduce)').matches));
 
   var screen = document.getElementById('boot-screen');
   var retry = document.getElementById('boot-retry');
